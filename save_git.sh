@@ -4,7 +4,6 @@ set -e
 GIT_USER_NAME="hekaline"
 GIT_USER_EMAIL="swlee2282@gmail.com"
 DEFAULT_MSG="wip: save godot progress"
-COMMIT_MSG="${1:-$DEFAULT_MSG}"
 
 git rev-parse --is-inside-work-tree >/dev/null 2>&1
 
@@ -15,8 +14,15 @@ git status -s
 git add .
 
 if git diff --cached --quiet; then
-  echo "커밋할 변경 사항이 없습니다."
+  echo "No changes to commit."
   exit 0
+fi
+
+if [ -n "$1" ]; then
+  COMMIT_MSG="$1"
+else
+  read -r -p "Commit message (Press Enter for default [${DEFAULT_MSG}]): " INPUT_MSG
+  COMMIT_MSG="${INPUT_MSG:-$DEFAULT_MSG}"
 fi
 
 git commit -m "$COMMIT_MSG"
