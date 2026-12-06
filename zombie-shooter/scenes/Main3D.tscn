@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://gbin6ilasf4k"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kn5dc"]
+
 [node name="Main3D" type="Node3D" unique_id=518997042]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=781637791]
@@ -9,4 +11,9 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1619927886]
 transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 4, 8)
 
-[node name="Node" type="Node" parent="." unique_id=964784925]
+[node name="Floor" type="Node3D" parent="." unique_id=1693769191]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=950018954]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1341172248]
+shape = SubResource("BoxShape3D_kn5dc")
