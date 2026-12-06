@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://qy8ygp2bhjr1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kn5dc"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="LabelSettings" id="LabelSettings_kn5dc"]
+font_size = 30
+
+[node name="Player" type="CharacterBody3D" unique_id=1457325362]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=835107537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_kn5dc")
+
+[node name="Camera Holder" type="Node3D" parent="." unique_id=1006698625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Camera Holder" unique_id=1781034393]
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera Holder/Camera3D" unique_id=355255549]
+target_position = Vector3(0, 0, -100)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera Holder/Camera3D" unique_id=372052308]
+
+[node name="HUD" type="Control" parent="Camera Holder/Camera3D/CanvasLayer" unique_id=787886076]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ammo" type="Label" parent="Camera Holder/Camera3D/CanvasLayer/HUD" unique_id=2049410319]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -62.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "30 / 30"
+label_settings = SubResource("LabelSettings_kn5dc")
+horizontal_alignment = 2
+
+[node name="Weapon Holder" type="Node3D" parent="Camera Holder" unique_id=473804665]
