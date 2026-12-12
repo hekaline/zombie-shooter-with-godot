@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dw0gvvpmpot73"]
+
+[ext_resource type="PackedScene" uid="uid://cq8ikynyxbutr" path="res://aks74u.fbx" id="1_6spai"]
+[ext_resource type="Script" uid="uid://ckt2ja1cxq0c6" path="res://gun.gd" id="2_7koda"]
+
+[node name="aks74u" unique_id=405997160 instance=ExtResource("1_6spai")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("2_7koda")
